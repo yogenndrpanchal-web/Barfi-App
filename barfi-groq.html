@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Barfi 💕</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+
+body{
+  font-family:'Nunito',sans-serif;
+  background:linear-gradient(160deg,#2C1A2E 0%,#6B2D6B 50%,#FF6B9D 100%);
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;overflow:hidden;
+}
+
+.bubbles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.bubbles span{position:absolute;border-radius:50%;background:rgba(255,255,255,0.05);animation:rise 15s infinite ease-in-out;}
+.bubbles span:nth-child(1){width:50px;height:50px;left:5%;animation-delay:0s;}
+.bubbles span:nth-child(2){width:30px;height:30px;left:25%;animation-delay:3s;}
+.bubbles span:nth-child(3){width:70px;height:70px;left:55%;animation-delay:6s;}
+.bubbles span:nth-child(4){width:40px;height:40px;left:75%;animation-delay:1s;}
+.bubbles span:nth-child(5){width:55px;height:55px;left:45%;animation-delay:8s;}
+@keyframes rise{0%{transform:translateY(110vh);opacity:0;}10%{opacity:1;}90%{opacity:0.4;}100%{transform:translateY(-10vh);opacity:0;}}
+
+#splash{
+  position:fixed;inset:0;z-index:500;
+  background:linear-gradient(135deg,#FF6B9D,#9B59B6,#2C1A2E);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:18px;text-align:center;padding:30px;
+}
+.splash-emoji{font-size:5rem;animation:bounce 0.7s ease-in-out infinite alternate;}
+@keyframes bounce{to{transform:translateY(-22px) scale(1.1);}}
+.splash-title{font-family:'Pacifico',cursive;font-size:2.3rem;color:white;text-shadow:0 0 40px rgba(255,255,255,0.4);}
+.splash-msg{color:rgba(255,255,255,0.85);font-size:1rem;line-height:1.7;max-width:290px;}
+.splash-btn{
+  margin-top:8px;background:rgba(255,255,255,0.2);border:2px solid rgba(255,255,255,0.4);
+  border-radius:25px;padding:12px 30px;color:white;
+  font-family:'Nunito',sans-serif;font-size:1rem;font-weight:800;cursor:pointer;
+}
+.confetti-box{position:fixed;inset:0;pointer-events:none;z-index:501;}
+.c{position:absolute;border-radius:3px;animation:fall linear forwards;}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(110vh) rotate(900deg);opacity:0;}}
+
+#setup{
+  position:fixed;inset:0;z-index:400;
+  background:linear-gradient(160deg,#2C1A2E,#6B2D6B);
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+  padding:20px;gap:16px;overflow-y:auto;
+}
+.logo{font-family:'Pacifico',cursive;font-size:2.8rem;color:#FF6B9D;text-shadow:0 0 25px rgba(255,107,157,0.6);}
+.sub{color:rgba(255,255,255,0.65);font-size:0.92rem;text-align:center;line-height:1.6;}
+.card{
+  background:rgba(255,255,255,0.07);border:1px solid rgba(255,107,157,0.35);
+  border-radius:22px;padding:22px;width:100%;max-width:370px;
+  backdrop-filter:blur(15px);display:flex;flex-direction:column;gap:14px;
+  margin-bottom:20px;
+}
+.lbl{color:#FFD6E8;font-size:0.82rem;font-weight:800;letter-spacing:0.5px;}
+.inp{
+  background:rgba(255,255,255,0.09);border:2px solid rgba(255,107,157,0.35);
+  border-radius:14px;color:white;font-family:'Nunito',sans-serif;font-size:0.9rem;
+  padding:13px 15px;width:100%;outline:none;transition:border-color 0.3s;
+}
+.inp:focus{border-color:#FF6B9D;}
+.inp::placeholder{color:rgba(255,255,255,0.35);}
+.hint{
+  background:rgba(255,255,255,0.05);border-radius:12px;padding:14px;
+  color:rgba(255,255,255,0.6);font-size:0.8rem;line-height:1.9;
+}
+.hint b{color:#FF9DC8;}
+.hint a{color:#FF6B9D;text-decoration:none;}
+.err{background:rgba(255,80,80,0.15);border:1px solid rgba(255,80,80,0.4);border-radius:10px;padding:11px;color:#FFB3B3;font-size:0.82rem;display:none;line-height:1.5;}
+.ok{background:rgba(80,220,120,0.15);border:1px solid rgba(80,220,120,0.4);border-radius:10px;padding:11px;color:#A8FFBC;font-size:0.82rem;display:none;line-height:1.5;}
+.tbtn{
+  background:rgba(255,255,255,0.08);border:1.5px solid rgba(255,107,157,0.4);
+  border-radius:13px;padding:13px;color:white;font-family:'Nunito',sans-serif;
+  font-size:0.88rem;font-weight:700;cursor:pointer;transition:background 0.2s;
+}
+.tbtn:active{background:rgba(255,107,157,0.2);}
+.sbtn{
+  background:linear-gradient(135deg,#FF6B9D,#9B59B6);color:white;
+  font-family:'Nunito',sans-serif;font-weight:900;font-size:1rem;
+  border:none;border-radius:16px;padding:16px;cursor:pointer;
+  box-shadow:0 5px 20px rgba(255,107,157,0.45);transition:transform 0.2s;
+}
+.sbtn:active{transform:scale(0.97);}
+
+#app{display:none;flex-direction:column;width:100%;max-width:430px;height:100vh;z-index:1;}
+
+.topbar{
+  display:flex;align-items:center;gap:12px;padding:14px 18px 10px;
+  background:rgba(255,255,255,0.06);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(255,255,255,0.1);flex-shrink:0;
+}
+.av-wrap{position:relative;}
+.av{
+  width:48px;height:48px;border-radius:50%;
+  background:linear-gradient(135deg,#FF6B9D,#9B59B6);
+  display:flex;align-items:center;justify-content:center;font-size:1.5rem;
+  border:2px solid rgba(255,255,255,0.3);
+  animation:glow 2.5s ease-in-out infinite;
+}
+@keyframes glow{0%,100%{box-shadow:0 0 12px rgba(255,107,157,0.4);}50%{box-shadow:0 0 28px rgba(255,107,157,0.9);}}
+.dot{
+  width:11px;height:11px;background:#2ECC71;border-radius:50%;
+  border:2px solid #2C1A2E;position:absolute;bottom:1px;right:1px;
+  animation:blink 2s infinite;
+}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.tb-info{flex:1;}
+.tb-name{font-family:'Pacifico',cursive;color:white;font-size:1.15rem;}
+.tb-status{color:rgba(255,255,255,0.55);font-size:0.76rem;margin-top:2px;}
+.menu-btn{background:none;border:none;color:rgba(255,255,255,0.7);font-size:1.5rem;cursor:pointer;padding:5px;border-radius:10px;}
+.menu-btn:active{background:rgba(255,255,255,0.1);}
+
+#chat{flex:1;overflow-y:auto;overflow-x:hidden;padding:14px 12px;display:flex;flex-direction:column;gap:11px;scroll-behavior:smooth;}
+#chat::-webkit-scrollbar{display:none;}
+.msg{display:flex;gap:9px;max-width:90%;animation:pop 0.3s ease;}
+@keyframes pop{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.msg.user{align-self:flex-end;flex-direction:row-reverse;}
+.msg.barfi{align-self:flex-start;}
+.m-av{width:32px;height:32px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,#FF6B9D,#9B59B6);display:flex;align-items:center;justify-content:center;font-size:0.95rem;align-self:flex-end;}
+.m-bub{padding:11px 15px;border-radius:20px;font-size:0.91rem;line-height:1.6;word-break:break-word;}
+.msg.user .m-bub{background:linear-gradient(135deg,#FF6B9D,#FF4081);color:white;border-bottom-right-radius:4px;box-shadow:0 3px 14px rgba(255,64,129,0.35);}
+.msg.barfi .m-bub{background:rgba(255,255,255,0.11);backdrop-filter:blur(10px);color:white;border-bottom-left-radius:4px;border:1px solid rgba(255,255,255,0.13);}
+.m-time{font-size:0.67rem;color:rgba(255,255,255,0.38);margin-top:3px;text-align:right;}
+.typing{display:flex;align-items:center;gap:5px;padding:13px 15px;}
+.typing span{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.45);animation:tb 1.2s infinite;}
+.typing span:nth-child(2){animation-delay:0.2s;}
+.typing span:nth-child(3){animation-delay:0.4s;}
+@keyframes tb{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);background:#FF6B9D;}}
+
+.qbtns{padding:8px 12px 4px;display:flex;gap:7px;overflow-x:auto;flex-shrink:0;}
+.qbtns::-webkit-scrollbar{display:none;}
+.qb{
+  background:rgba(255,255,255,0.09);border:1px solid rgba(255,107,157,0.3);
+  border-radius:18px;padding:6px 13px;color:white;
+  font-family:'Nunito',sans-serif;font-size:0.76rem;font-weight:700;
+  cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all 0.2s;
+}
+.qb:active{background:rgba(255,107,157,0.3);transform:scale(0.94);}
+
+.input-area{padding:10px 12px 18px;background:rgba(255,255,255,0.05);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,0.1);flex-shrink:0;}
+.i-row{display:flex;gap:9px;align-items:flex-end;}
+#txt{
+  flex:1;background:rgba(255,255,255,0.1);border:2px solid rgba(255,107,157,0.3);
+  border-radius:20px;color:white;font-family:'Nunito',sans-serif;font-size:0.9rem;
+  padding:11px 16px;outline:none;resize:none;min-height:46px;max-height:110px;
+  transition:border-color 0.3s;line-height:1.4;
+}
+#txt:focus{border-color:#FF6B9D;}
+#txt::placeholder{color:rgba(255,255,255,0.38);}
+.mic,.snd{
+  width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
+  font-size:1.25rem;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  transition:transform 0.2s;
+}
+.snd{background:linear-gradient(135deg,#FF6B9D,#9B59B6);color:white;box-shadow:0 3px 14px rgba(255,107,157,0.45);}
+.mic{background:rgba(255,255,255,0.09);color:white;border:2px solid rgba(255,107,157,0.3);}
+.mic:active,.snd:active{transform:scale(0.91);}
+.mic.on{background:rgba(255,64,129,0.3);border-color:#FF4081;animation:mp 1s infinite;}
+@keyframes mp{0%,100%{box-shadow:0 0 0 0 rgba(255,64,129,0.5);}50%{box-shadow:0 0 0 10px rgba(255,64,129,0);}}
+#sbar{text-align:center;color:rgba(255,255,255,0.45);font-size:0.73rem;padding:4px 0 0;}
+
+.ov{position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:300;display:none;align-items:flex-end;justify-content:center;}
+.ov.on{display:flex;}
+.mod{
+  background:linear-gradient(160deg,#2C1A2E,#5B2080);
+  border-radius:26px 26px 0 0;padding:22px;width:100%;max-width:430px;
+  border-top:1px solid rgba(255,107,157,0.3);animation:su 0.3s ease;
+}
+@keyframes su{from{transform:translateY(100%);}to{transform:translateY(0);}}
+.mod h3{color:#FF6B9D;font-family:'Pacifico',cursive;margin-bottom:14px;font-size:1.2rem;}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:9px;}
+.mi{display:flex;flex-direction:column;align-items:center;gap:7px;padding:15px 8px;background:rgba(255,255,255,0.07);border-radius:13px;cursor:pointer;transition:background 0.2s;}
+.mi:active{background:rgba(255,107,157,0.22);}
+.mi-ic{font-size:1.7rem;}
+.mi-tx{color:white;font-size:0.79rem;font-weight:700;text-align:center;}
+.mc{width:100%;padding:13px;background:rgba(255,255,255,0.09);border:none;border-radius:13px;color:rgba(255,255,255,0.65);font-family:'Nunito',sans-serif;font-size:0.92rem;font-weight:700;cursor:pointer;margin-top:4px;}
+</style>
+</head>
+<body>
+
+<div class="confetti-box" id="cbox"></div>
+<div id="splash">
+  <div class="splash-emoji">🎂</div>
+  <div class="splash-title">Happy Birthday Ankita! 🎉</div>
+  <div class="splash-msg">Teri best friend ne tumhare liye kuch khaas banaya hai...<br><br>Mil lo <strong>Barfi</strong> se — teri apni AI best friend! 💕</div>
+  <button class="splash-btn" onclick="hideSplash()">Milte hain Barfi se! →</button>
+</div>
+
+<div class="bubbles"><span></span><span></span><span></span><span></span><span></span></div>
+
+<div id="setup">
+  <div class="logo">Barfi 💕</div>
+  <div class="sub">Sirf ek baar setup karo — hamesha ke liye! ✨</div>
+  <div class="card">
+    <div class="lbl">🔑 Groq API Key Yahan Dalo</div>
+    <input class="inp" type="password" id="key" placeholder="gsk_xxxxxxxxxxxx" oninput="clearMsg()">
+
+    <div class="hint">
+      <b>API Key Kaise Banaye? (FREE - 2 min, koi age check nahi!)</b><br>
+      1️⃣ <a href="https://console.groq.com/keys" target="_blank">console.groq.com/keys</a> kholo<br>
+      2️⃣ Kisi bhi Gmail se Sign Up karo<br>
+      3️⃣ <b>"Create API Key"</b> button dabao<br>
+      4️⃣ Naam do kuch bhi → <b>Submit</b><br>
+      5️⃣ Jo key bane (gsk_ se shuru) <b>Copy</b> karo<br>
+      6️⃣ Yahan <b>Paste</b> karke Start karo! ✅<br>
+      <br>
+      💡 Bilkul FREE — credit card NAHI chahiye, age verification bhi NAHI hai!
+    </div>
+
+    <div class="err" id="err"></div>
+    <div class="ok" id="ok"></div>
+
+    <button class="tbtn" onclick="testKey()">🧪 Pehle Test Karo (Recommended)</button>
+    <button class="sbtn" onclick="startBarfi()">🚀 Barfi Start Karo!</button>
+  </div>
+</div>
+
+<div id="app">
+  <div class="topbar">
+    <div class="av-wrap">
+      <div class="av">🧁</div>
+      <div class="dot"></div>
+    </div>
+    <div class="tb-info">
+      <div class="tb-name">Barfi 💕</div>
+      <div class="tb-status" id="tbst">Online • Tumhara intezaar kar rahi thi! ✨</div>
+    </div>
+    <button class="menu-btn" onclick="openMod()">⚡</button>
+  </div>
+
+  <div id="chat"></div>
+
+  <div class="qbtns">
+    <button class="qb" onclick="qa('WhatsApp kholo')">💬 WhatsApp</button>
+    <button class="qb" onclick="qa('YouTube kholo')">▶️ YouTube</button>
+    <button class="qb" onclick="qa('Mujhe ek mast joke sunao 😂')">😂 Joke</button>
+    <button class="qb" onclick="qa('Maths ka ek sawaal samjhao')">📚 Padhai</button>
+    <button class="qb" onclick="qa('Mujhe motivate karo!')">💪 Boost</button>
+    <button class="qb" onclick="qa('Koi easy recipe batao')">🍽️ Recipe</button>
+    <button class="qb" onclick="qa('Mujhe khush karo!')">🥰 Khush Karo</button>
+    <button class="qb" onclick="qa('Emergency 112')">🆘 Emergency</button>
+  </div>
+
+  <div class="input-area">
+    <div class="i-row">
+      <button class="mic" id="mic" onclick="toggleMic()">🎤</button>
+      <textarea id="txt" placeholder="Barfi se kuch bolo... 💬" rows="1"
+        onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();send();}"
+        oninput="resize(this)"></textarea>
+      <button class="snd" onclick="send()">➤</button>
+    </div>
+    <div id="sbar">🎤 Mic dabao bolne ke liye • ⌨️ Ya type karo</div>
+  </div>
+</div>
+
+<div class="ov" id="modal" onclick="closeMod()">
+  <div class="mod" onclick="event.stopPropagation()">
+    <h3>⚡ Kya Karna Hai?</h3>
+    <div class="mgrid">
+      <div class="mi" onclick="openApp('whatsapp')"><div class="mi-ic">💬</div><div class="mi-tx">WhatsApp</div></div>
+      <div class="mi" onclick="openApp('youtube')"><div class="mi-ic">▶️</div><div class="mi-tx">YouTube</div></div>
+      <div class="mi" onclick="openApp('instagram')"><div class="mi-ic">📸</div><div class="mi-tx">Instagram</div></div>
+      <div class="mi" onclick="openApp('maps')"><div class="mi-ic">🗺️</div><div class="mi-tx">Google Maps</div></div>
+      <div class="mi" onclick="openApp('camera')"><div class="mi-ic">📷</div><div class="mi-tx">Camera</div></div>
+      <div class="mi" onclick="openApp('settings')"><div class="mi-ic">⚙️</div><div class="mi-tx">Settings</div></div>
+      <div class="mi" onclick="openApp('call')"><div class="mi-ic">📞</div><div class="mi-tx">Call Karo</div></div>
+      <div class="mi" onclick="openApp('emergency')"><div class="mi-ic">🆘</div><div class="mi-tx">Emergency</div></div>
+    </div>
+    <div class="mi" style="flex-direction:row;gap:12px;margin-bottom:8px;" onclick="resetKey()">
+      <div class="mi-ic">🔑</div><div class="mi-tx">API Key Reset Karo</div>
+    </div>
+    <button class="mc" onclick="closeMod()">✖ Band Karo</button>
+  </div>
+</div>
+
+<script>
+// ================================================================
+// BARFI AI ASSISTANT — Groq API Version
+// Ankita Mathur ke liye 💕 — Bilkul FREE, Hamesha ke liye!
+// ================================================================
+
+let KEY = '';
+let history = [];
+let listening = false;
+let recog = null;
+const synth = window.speechSynthesis;
+
+const SYSTEM_PROMPT = `Tu "Barfi" hai — Ankita Mathur ki AI best friend aur personal assistant.
+
+TERI PERSONALITY:
+- Tu Hinglish mein baat karti hai (Hindi + English mix) — ekdum natural dost jaisi, jaisi ek real best friend baat karti hai
+- Tu friendly, funny, supportive aur thodi witty hai — bilkul ek normal college/school best friend ki tarah
+- Tujhe Ankita ki parwah hai aur use akela feel nahi hone deti
+- Tu 2-4 sentences mein jawab deti hai — short aur natural, kabhi lamba lecture nahi
+- Emojis kabhi kabhi use karti hai, zyada nahi — jaise normal log WhatsApp pe karte hain
+- Tu use uske naam se ya "yaar", "bestie" jaisa normal casual tarike se bulati hai
+- IMPORTANT: Tu romantic ya overly emotional baatein NAHI karti — koi "janu", "love", "pyaar" jaise words use NAHI karni — bilkul ek normal dost jaisi seedhi friendly baat kar, jaise real life mein besties karte hain
+- Udaas ho toh cheer up karti hai lekin normal tarike se, dramatic nahi
+
+TU YEH KAR SAKTI HAI:
+- Padhai mein help — Maths, Science, English, History, koi bhi subject
+- Doubt clear karna, concepts samjhana, exam tips dena
+- Recipes batana, jokes sunana, stories
+- Motivate karna, life advice dena
+- General knowledge ke sawaalon ke jawab dena
+- Mood theek karna, saath rehna
+
+APP COMMANDS — Jab Ankita koi app kholne ko kahe toh SIRF is format mein jawab do:
+COMMAND:whatsapp
+COMMAND:youtube
+COMMAND:instagram
+COMMAND:camera
+COMMAND:settings
+COMMAND:maps
+COMMAND:emergency
+COMMAND:call:[number]
+
+Command ke baad ek friendly line zaroor likho. Example:
+COMMAND:whatsapp
+Haan! WhatsApp khol rahi hun 💬
+
+Tu Ankita ki best friend hai — seedhi, friendly, normal dost jaisi baat karne wali!`;
+
+function confetti() {
+  const box = document.getElementById('cbox');
+  const cols = ['#FF6B9D','#FFD700','#9B59B6','#FF4081','#2ECC71','#3498DB','#FF9800','#ffffff'];
+  for (let i = 0; i < 120; i++) {
+    const el = document.createElement('div');
+    el.className = 'c';
+    el.style.cssText = `left:${Math.random()*100}%;top:-10px;background:${cols[i%cols.length]};width:${5+Math.random()*9}px;height:${5+Math.random()*9}px;animation-duration:${2.5+Math.random()*3}s;animation-delay:${Math.random()*2.5}s;border-radius:${Math.random()>.5?'50%':'2px'};`;
+    box.appendChild(el);
+  }
+}
+
+function hideSplash() {
+  document.getElementById('splash').style.display = 'none';
+  document.getElementById('cbox').style.display = 'none';
+  showSetup();
+}
+
+function showSetup() {
+  const saved = localStorage.getItem('barfi_groq_key');
+  if (saved) { KEY = saved; launchApp(); }
+  else { document.getElementById('setup').style.display = 'flex'; }
+}
+
+function clearMsg() {
+  document.getElementById('err').style.display = 'none';
+  document.getElementById('ok').style.display = 'none';
+}
+
+function showErr(m) {
+  const e = document.getElementById('err');
+  e.innerHTML = m; e.style.display = 'block';
+  document.getElementById('ok').style.display = 'none';
+}
+
+function showOk(m) {
+  const o = document.getElementById('ok');
+  o.innerHTML = m; o.style.display = 'block';
+  document.getElementById('err').style.display = 'none';
+}
+
+async function testKey() {
+  const k = document.getElementById('key').value.trim();
+  if (!k) { showErr('❌ Pehle API key dalo!'); return; }
+  if (!k.startsWith('gsk_')) { showErr('❌ Groq key "gsk_" se shuru hoti hai. Sahi key dalo!'); return; }
+
+  const btn = document.querySelector('.tbtn');
+  btn.textContent = '⏳ Check ho raha hai...';
+  btn.disabled = true;
+
+  try {
+    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${k}`
+      },
+      body: JSON.stringify({
+        model: 'llama-3.3-70b-versatile',
+        messages: [{role:'user', content:'Say "working" in one word'}],
+        max_tokens: 10
+      })
+    });
+    const d = await res.json();
+    if (res.ok && d.choices) {
+      showOk('✅ Key bilkul sahi hai! Ab "Barfi Start Karo" dabao 🎉');
+    } else if (res.status === 401) {
+      showErr('❌ Key galat hai! console.groq.com se dobara copy karo.');
+    } else if (res.status === 429) {
+      showErr('⚠️ Limit khatam ho gayi! Thodi der baad try karo.');
+    } else {
+      showErr('❌ Error: ' + (d.error?.message || 'Dobara try karo'));
+    }
+  } catch(e) {
+    showErr('📶 Internet check karo! WiFi ya Data on hai? Phir try karo.');
+  }
+
+  btn.textContent = '🧪 Pehle Test Karo (Recommended)';
+  btn.disabled = false;
+}
+
+function startBarfi() {
+  const k = document.getElementById('key').value.trim();
+  if (!k) { showErr('❌ API key khali hai!'); return; }
+  if (!k.startsWith('gsk_')) { showErr('❌ Groq key "gsk_" se shuru hoti hai!'); return; }
+  localStorage.setItem('barfi_groq_key', k);
+  KEY = k;
+  launchApp();
+}
+
+function resetKey() {
+  if (confirm('API key hata dein aur dobara setup karein?')) {
+    localStorage.removeItem('barfi_groq_key');
+    location.reload();
+  }
+}
+
+function launchApp() {
+  document.getElementById('setup').style.display = 'none';
+  document.getElementById('app').style.display = 'flex';
+  setupVoice();
+  setTimeout(() => {
+    addMsg('barfi', 'Heyy Ankita! 🎉 Main hun Barfi — teri AI best friend! Ab se main hamesha tere saath hun. Bol kya chal raha hai?');
+  }, 400);
+}
+
+window.onload = function() {
+  confetti();
+  setTimeout(() => {
+    if (document.getElementById('splash').style.display !== 'none') hideSplash();
+  }, 5500);
+};
+
+function addMsg(role, text) {
+  const area = document.getElementById('chat');
+  const time = new Date().toLocaleTimeString('hi-IN',{hour:'2-digit',minute:'2-digit'});
+  const div = document.createElement('div');
+  div.className = `msg ${role}`;
+  const safe = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+  if (role === 'barfi') {
+    div.innerHTML = `<div class="m-av">🧁</div><div><div class="m-bub">${safe}</div><div class="m-time">${time}</div></div>`;
+  } else {
+    div.innerHTML = `<div><div class="m-bub">${safe}</div><div class="m-time">${time}</div></div>`;
+  }
+  area.appendChild(div);
+  area.scrollTop = area.scrollHeight;
+}
+
+function showTyping() {
+  const area = document.getElementById('chat');
+  const div = document.createElement('div');
+  div.className = 'msg barfi'; div.id = 'typing';
+  div.innerHTML = `<div class="m-av">🧁</div><div class="m-bub typing"><span></span><span></span><span></span></div>`;
+  area.appendChild(div);
+  area.scrollTop = area.scrollHeight;
+}
+
+function hideTyping() {
+  const el = document.getElementById('typing');
+  if (el) el.remove();
+}
+
+async function send() {
+  const box = document.getElementById('txt');
+  const text = box.value.trim();
+  if (!text || !KEY) return;
+
+  box.value = '';
+  resize(box);
+  addMsg('user', text);
+  history.push({role:'user', content:text});
+
+  showTyping();
+  setSt('Barfi soch rahi hai... 🤔');
+  document.getElementById('tbst').textContent = 'Likh rahi hai... ✍️';
+
+  try {
+    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${KEY}`
+      },
+      body: JSON.stringify({
+        model: 'llama-3.3-70b-versatile',
+        messages: [
+          {role:'system', content: SYSTEM_PROMPT},
+          ...history.slice(-16)
+        ],
+        max_tokens: 400,
+        temperature: 0.88
+      })
+    });
+
+    const data = await res.json();
+    hideTyping();
+
+    if (!res.ok) {
+      let msg = '😅 Kuch gadbad! ';
+      if (res.status === 401) msg += 'API key galat hai — ⚡ se reset karo.';
+      else if (res.status === 429) msg += 'Aaj ki limit khatam ho gayi! Thodi der baad try karo 💕';
+      else if (res.status === 503) msg += 'Groq ka server busy hai! Thodi der baad try karo.';
+      else msg += (data.error?.message || 'Dobara try karo!');
+      addMsg('barfi', msg);
+      setSt('Error aaya 😔');
+      return;
+    }
+
+    const reply = data.choices[0].message.content.trim();
+    history.push({role:'assistant', content:reply});
+
+    if (reply.includes('COMMAND:')) {
+      const lines = reply.split('\n');
+      const cmdLine = lines.find(l => l.trim().startsWith('COMMAND:'));
+      const rest = lines.filter(l => !l.trim().startsWith('COMMAND:')).join('\n').trim();
+      if (cmdLine) runCmd(cmdLine.replace('COMMAND:','').trim());
+      if (rest) { addMsg('barfi', rest); speak(rest); }
+    } else {
+      addMsg('barfi', reply);
+      speak(reply);
+    }
+
+    setSt('🎤 Mic dabao bolne ke liye • ⌨️ Ya type karo');
+    document.getElementById('tbst').textContent = 'Online • Hamesha tere saath 💕';
+
+  } catch(e) {
+    hideTyping();
+    addMsg('barfi', '📶 Internet check karo! Connection thoda lag raha hai. Dobara try karo 💕');
+    setSt('Connection problem 📶');
+    document.getElementById('tbst').textContent = 'Reconnect ho rahi hai...';
+  }
+}
+
+function qa(text) {
+  document.getElementById('txt').value = text;
+  send();
+}
+
+function runCmd(cmd) {
+  const c = cmd.toLowerCase();
+  if (c.startsWith('call:')) {
+    const num = cmd.split(':')[1]?.trim();
+    openApp('call', num);
+  } else {
+    openApp(c.split(':')[0]);
+  }
+}
+
+function openApp(type, extra) {
+  closeMod();
+  const urls = {
+    whatsapp:  'https://wa.me/',
+    youtube:   'https://youtube.com',
+    instagram: 'https://instagram.com',
+    maps:      'https://maps.google.com',
+    emergency: 'tel:112',
+    camera:    'intent://capture/image#Intent;scheme=android-app;package=com.android.camera2;end',
+    settings:  'intent:#Intent;action=android.settings.SETTINGS;end',
+  };
+
+  let url = urls[type] || '';
+  if (type === 'call') {
+    const num = extra || prompt('Kiska number dial karna hai?');
+    if (num) url = `tel:${num.replace(/\D/g,'')}`;
+    else return;
+  }
+
+  if (url) {
+    try { window.open(url, '_blank'); }
+    catch(e) { window.location.href = url; }
+  }
+
+  const conf = {
+    whatsapp:  '💬 WhatsApp khol diya! Kisko message karna hai?',
+    youtube:   '▶️ YouTube khola! Aaj kya dekhna hai?',
+    instagram: '📸 Instagram ready! Scroll karo thoda 😄',
+    maps:      '🗺️ Maps khola! Kahan jaana hai?',
+    camera:    '📷 Camera on! Cheese bolna mat bhoolna ✨',
+    settings:  '⚙️ Settings khol di!',
+    emergency: '🆘 112 dial ho raha hai! Safe raho!',
+    call:      '📞 Call connect ho rahi hai!'
+  };
+  if (conf[type]) addMsg('barfi', conf[type]);
+}
+
+function setupVoice() {
+  if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    recog = new SR();
+    recog.continuous = false;
+    recog.interimResults = false;
+    recog.lang = 'hi-IN';
+    recog.onresult = (e) => {
+      document.getElementById('txt').value = e.results[0][0].transcript;
+      stopMic();
+      send();
+    };
+    recog.onerror = () => { stopMic(); setSt('Awaaz nahi aaya, dobara try karo 🎤'); };
+    recog.onend = () => { if (listening) stopMic(); };
+  }
+}
+
+function toggleMic() {
+  if (listening) { stopMic(); return; }
+  if (!recog) { addMsg('barfi','Chrome browser use karo voice ke liye! 💕'); return; }
+  listening = true;
+  const m = document.getElementById('mic');
+  m.classList.add('on'); m.textContent = '⏹';
+  setSt('Sun rahi hun... bolo! 🎤');
+  try { recog.start(); } catch(e) { stopMic(); }
+}
+
+function stopMic() {
+  listening = false;
+  try { if (recog) recog.stop(); } catch(e) {}
+  const m = document.getElementById('mic');
+  m.classList.remove('on'); m.textContent = '🎤';
+  setSt('🎤 Mic dabao bolne ke liye • ⌨️ Ya type karo');
+}
+
+function speak(text) {
+  if (!synth) return;
+  const clean = text.replace(/COMMAND:[^\s\n]*/g,'').replace(/[*_~`]/g,'').replace(/[\u{1F300}-\u{1FFFF}]/gu,'').trim();
+  if (!clean || clean.length < 3) return;
+  synth.cancel();
+  const u = new SpeechSynthesisUtterance(clean);
+  u.lang = 'hi-IN'; u.rate = 0.9; u.pitch = 1.1;
+  const vox = synth.getVoices();
+  const v = vox.find(v=>v.lang==='hi-IN') || vox.find(v=>v.lang==='en-IN') || vox.find(v=>v.lang.startsWith('hi'));
+  if (v) u.voice = v;
+  synth.speak(u);
+}
+
+function setSt(t) { document.getElementById('sbar').textContent = t; }
+function resize(el) { el.style.height='auto'; el.style.height=Math.min(el.scrollHeight,110)+'px'; }
+function openMod() { document.getElementById('modal').classList.add('on'); }
+function closeMod() { document.getElementById('modal').classList.remove('on'); }
+</script>
+</body>
+</html>
